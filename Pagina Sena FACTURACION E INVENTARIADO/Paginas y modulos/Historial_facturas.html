@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Historial de Facturas</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="historial-body">
+
+    <h1>Historial de Facturas</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Productos</th>
+                <th>Valor Unidad</th>
+                <th>Valor Total</th>
+                <th>Fecha</th>
+                <th>Realizador de la Factura</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>001</td>
+                <td>Pastel de Chocolate</td>
+                <td>$15.000</td>
+                <td>$45.000</td>
+                <td>22/10/2025</td>
+                <td>usuario_admin</td>
+            </tr>
+            <tr>
+                <td>002</td>
+                <td>Cupcakes Vainilla (x12)</td>
+                <td>$2.500</td>
+                <td>$30.000</td>
+                <td>23/10/2025</td>
+                <td>usuario_ventas</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="botones">
+        <button class="boton" onclick="alert('Buscar factura')">Buscar Factura</button>
+    </div>
+
+    <a href="facturas.html" class="volver">← Volver al Menú de Facturas</a>
+
+</body>
+</html>

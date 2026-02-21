@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activos Fijos - Terrenos</title>
+    <style>
+        body {
+            background-color: #fff;
+            color: #ff80ab;
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin: 40px 0 20px 0;
+        }
+
+        table {
+            width: 90%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            font-size: 16px;
+        }
+
+        th, td {
+            border: 2px solid #ff80ab;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #ff80ab;
+            color: #fff;
+            text-transform: uppercase;
+        }
+
+        tr:nth-child(even) {
+            background-color: #ffe6ee;
+        }
+
+        tr:hover {
+            background-color: #ffb6c1;
+            color: #000;
+        }
+
+        /* Contenedor de botones */
+        .botones {
+            margin-top: auto;
+            margin-bottom: 40px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .boton {
+            background-color: #ff80ab;
+            color: #fff;
+            border: none;
+            padding: 15px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+
+        .boton:hover {
+            background-color: #ffb6c1;
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        .volver {
+            margin-top: 20px;
+            font-size: 16px;
+            color: #ff80ab;
+            text-decoration: none;
+            border-bottom: 2px solid #ff80ab;
+            transition: color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .volver:hover {
+            color: #ffb6c1;
+            border-color: #ffb6c1;
+        }
+
+        /* Adaptable a pantallas pequeñas */
+        @media (max-width: 768px) {
+            table {
+                font-size: 14px;
+            }
+            .boton {
+                padding: 12px 18px;
+                font-size: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Terrenos</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Características</th>
+                <th>Ubicación</th>
+                <th>Notas Adicionales</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Ejemplo de datos -->
+            <tr>
+                <td>001</td>
+                <td>Terreno Principal</td>
+                <td>500 m², pavimentado</td>
+                <td>Calle Dulce #123, Zona Centro</td>
+                <td>Espacio destinado a futuras ampliaciones</td>
+            </tr>
+            <tr>
+                <td>002</td>
+                <td>Terreno Secundario</td>
+                <td>300 m², sin pavimentar</td>
+                <td>Avenida Repostera #45</td>
+                <td>Usado para almacenamiento temporal</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="botones">
+        <button class="boton" onclick="alert('Agregar nuevo terreno')">Agregar Terreno</button>
+        <button class="boton" onclick="alert('Borrar terreno seleccionado')">Borrar Terreno</button>
+        <button class="boton" onclick="alert('Modificar información del terreno')">Modificar Terreno</button>
+        <button class="boton" onclick="alert('Buscar terreno')">Buscar Terreno</button>
+    </div>
+
+    <a href="inventarios.html" class="volver">← Volver al Inventario</a>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opciones de Administrador</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body class="admin-body">
+
+    <h1>Opciones de Administrador</h1>
+
+    <div class="section">
+        <h2>Crear Nuevo Usuario</h2>
+
+        <label for="usuario">Nombre de Usuario</label>
+        <input type="text" id="usuario" placeholder="Ingrese el nombre de usuario">
+
+        <label for="contrasena">Contraseña</label>
+        <input type="password" id="contrasena" placeholder="Ingrese la contraseña">
+
+        <h3>Permisos</h3>
+        <div class="permisos">
+            <div class="permiso">
+                <input type="checkbox" id="permisoFacturacion">
+                <label for="permisoFacturacion">Área de Facturación</label>
+            </div>
+            <div class="permiso">
+                <input type="checkbox" id="permisoInventario">
+                <label for="permisoInventario">Área de Inventario</label>
+            </div>
+            <div class="permiso">
+                <input type="checkbox" id="permisoAdmin">
+                <label for="permisoAdmin">Opciones de Administrador</label>
+            </div>
+        </div>
+
+        <div class="botones">
+            <button class="boton" onclick="crearUsuario()">Agregar Usuario</button>
+            <button class="boton" onclick="modificarUsuario()">Modificar Usuario</button>
+            <button class="boton" onclick="eliminarUsuario()">Eliminar Usuario</button>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Usuarios Registrados</h2>
+        <table id="tablaUsuarios">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Usuario</th>
+                    <th>Permisos</th>
+                </tr>
+            </thead>
+            <tbody>
+
+            </tbody>
+        </table>
+    </div>
+
+    <a href="funciones.html" class="volver">← Volver al Menú Principal</a>
+
+    <script>
+        let usuarios = [];
+        let idUsuario = 1;
+
+        function crearUsuario() {
+            const nombre = document.getElementById('usuario').value.trim();
+            const contrasena = document.getElementById('contrasena').value.trim();
+
+            if (!nombre || !contrasena) {
+                alert('Por favor complete todos los campos.');
+                return;
+            }
+
+            const permisos = [];
+            if (document.getElementById('permisoFacturacion').checked) permisos.push('Facturación');
+            if (document.getElementById('permisoInventario').checked) permisos.push('Inventario');
+            if (document.getElementById('permisoAdmin').checked) permisos.push('Administrador');
+
+            usuarios.push({ id: idUsuario, nombre, permisos });
+            idUsuario++;
+            actualizarTabla();
+            limpiarCampos();
+        }
+
+        function modificarUsuario() {
+            const nombre = prompt('Ingrese el nombre del usuario que desea modificar:');
+            const usuario = usuarios.find(u => u.nombre === nombre);
+            if (!usuario) {
+                alert('Usuario no encontrado.');
+                return;
+            }
+            const nuevoNombre = prompt('Nuevo nombre de usuario:', usuario.nombre);
+            if (nuevoNombre) usuario.nombre = nuevoNombre;
+            actualizarTabla();
+        }
+
+        function eliminarUsuario() {
+            const nombre = prompt('Ingrese el nombre del usuario a eliminar:');
+            usuarios = usuarios.filter(u => u.nombre !== nombre);
+            actualizarTabla();
+        }
+
+        function actualizarTabla() {
+            const tbody = document.querySelector('#tablaUsuarios tbody');
+            tbody.innerHTML = '';
+
+            usuarios.forEach(u => {
+                const fila = document.createElement('tr');
+                fila.innerHTML = `
+                    <td>${u.id}</td>
+                    <td>${u.nombre}</td>
+                    <td>${u.permisos.join(', ') || 'Sin permisos'}</td>
+                `;
+                tbody.appendChild(fila);
+            });
+        }
+
+        function limpiarCampos() {
+            document.getElementById('usuario').value = '';
+            document.getElementById('contrasena').value = '';
+            document.getElementById('permisoFacturacion').checked = false;
+            document.getElementById('permisoInventario').checked = false;
+            document.getElementById('permisoAdmin').checked = false;
+        }
+    </script>
+
+</body>
+</html>
