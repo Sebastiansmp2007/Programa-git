@@ -50,7 +50,6 @@
             color: #000;
         }
 
-        /* Contenedor de botones */
         .botones {
             margin-top: auto;
             margin-bottom: 40px;
@@ -93,7 +92,6 @@
             border-color: #ffb6c1;
         }
 
-        /* Adaptable a pantallas pequeñas */
         @media (max-width: 768px) {
             table {
                 font-size: 14px;
@@ -107,48 +105,61 @@
 </head>
 <body>
 
-    <h1>Maquinarias</h1>
+<h1>Maquinaria</h1>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Cantidad</th>
-                <th>Ubicación</th>
-                <th>Características</th>
-                <th>Notas Adicionales</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- Ejemplo de datos -->
-            <tr>
-                <td>001</td>
-                <td>Batidora Industrial</td>
-                <td>2</td>
-                <td>Taller Principal</td>
-                <td>Motor 2 HP, acero inoxidable</td>
-                <td>Revisar mantenimiento mensual</td>
-            </tr>
-            <tr>
-                <td>002</td>
-                <td>Horno de Convección</td>
-                <td>1</td>
-                <td>Cocina 1</td>
-                <td>Capacidad 10 bandejas, 220V</td>
-                <td>Calibrar temperatura cada 3 meses</td>
-            </tr>
-        </tbody>
-    </table>
+<table border="1">
 
-    <div class="botones">
-        <button class="boton" onclick="alert('Agregar nueva maquinaria')">Agregar Maquinaria</button>
-        <button class="boton" onclick="alert('Borrar maquinaria seleccionada')">Borrar Maquinaria</button>
-        <button class="boton" onclick="alert('Modificar información de maquinaria')">Modificar Maquinaria</button>
-        <button class="boton" onclick="alert('Buscar maquinaria')">Buscar Maquinaria</button>
-    </div>
+<thead>
 
-    <a href="inventarios.html" class="volver">← Volver al Inventario</a>
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Cantidad</th>
+<th>Ubicación</th>
+<th>Notas</th>
+<th>Acciones</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+{% for maquina in maquinaria %}
+
+<tr>
+
+<td>{{ maquina[0] }}</td>
+<td>{{ maquina[1] }}</td>
+<td>{{ maquina[2] }}</td>
+<td>{{ maquina[3] }}</td>
+<td>{{ maquina[4] }}</td>
+
+<td>
+
+<a href="/editar_maquinaria/{{ maquina[0] }}">✏️</a>
+
+<a href="/eliminar_maquinaria/{{ maquina[0] }}"
+onclick="return confirm('Eliminar maquinaria?')">🗑️</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<br>
+
+<button class="boton" onclick="window.location.href='/agregar_maquinaria'">
+Agregar maquinaria
+</button>
+
+<br><br>
+
+<a  class="volver" href="/Inventarios">Volver</a>
 
 </body>
 </html>

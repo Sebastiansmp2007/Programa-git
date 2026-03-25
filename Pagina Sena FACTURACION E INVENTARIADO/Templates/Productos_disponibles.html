@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Activos Corrientes - Inventario</title>
+    <title>Productos Disponibles - Inventario</title>
     <style>
         body {
             background-color: #fff;
@@ -64,6 +64,7 @@
             background-color: #ff80ab;
             color: #fff;
             border: none;
+            margin-top: 30px;
             padding: 15px 25px;
             font-size: 16px;
             font-weight: bold;
@@ -92,8 +93,13 @@
             color: #ffb6c1;
             border-color: #ffb6c1;
         }
+       
+.acciones {
+    display: flex;
+    justify-content: center;
+    gap: 10px; 
+}
 
-        /* Adaptable a pantallas pequeñas */
         @media (max-width: 768px) {
             table {
                 font-size: 14px;
@@ -106,49 +112,55 @@
     </style>
 </head>
 <body>
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Nombre Producto</th>
+            <th>Tipo</th>
+            <th>Cantidad</th>
+            <th>Ubicación</th>
+            <th>Valor</th>
+            <th>Notas</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
 
-    <h1>Activos Corrientes</h1>
+    <tbody>
+        {% for producto in productos %}
+        <tr>
+            <td>{{ producto[0] }}</td>
+            <td>{{ producto[1] }}</td>
+            <td>{{ producto[2] }}</td>
+            <td>{{ producto[3] }}</td>
+            <td>{{ producto[4] }}</td>
+            <td>{{ producto[5] }}</td>
+            <td>{{ producto[6] }}</td>
+            <td class="Acciones">
+    <a href="/editar_producto/{{ producto[0] }}" class="btn-editar">✏️</a>
+      <a href="/eliminar_producto/{{ producto[0] }}" 
+       class="btn-eliminar"
+       onclick="return confirmarEliminacion()">
+       🗑️
+    </a>
+</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Materia Prima</th>
-                <th>Cantidad</th>
-                <th>Ubicación</th>
-                <th>Fecha de Caducidad</th>
-                <th>Notas Adicionales</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- Ejemplo de datos -->
-            <tr>
-                <td>001</td>
-                <td>Harina</td>
-                <td>50 kg</td>
-                <td>Almacén A</td>
-                <td>15/12/2025</td>
-                <td>Usar antes de diciembre</td>
-            </tr>
-            <tr>
-                <td>002</td>
-                <td>Azúcar</td>
-                <td>30 kg</td>
-                <td>Almacén B</td>
-                <td>20/06/2026</td>
-                <td>Producto refinado</td>
-            </tr>
-        </tbody>
-    </table>
+<button class="boton" onclick="window.location.href='/agregar_producto'">
+    Agregar Producto
+</button>
 
-    <div class="botones">
-        <button class="boton" onclick="alert('Agregar nuevo activo corriente')">Agregar Activo</button>
-        <button class="boton" onclick="alert('Borrar activo seleccionado')">Borrar Activo</button>
-        <button class="boton" onclick="alert('Modificar información del activo')">Modificar Activo</button>
-        <button class="boton" onclick="alert('Buscar activo corriente')">Buscar Activo</button>
-    </div>
-
-    <a href="inventarios.html" class="volver">← Volver al Inventario</a>
+<button class="boton" onclick="window.location.href='/Inventarios'">
+   VOLVER
+</button>
 
 </body>
+<script>
+function confirmarEliminacion() {
+    return confirm("¿Estás seguro de eliminar este producto?");
+}
+</script>
 </html>

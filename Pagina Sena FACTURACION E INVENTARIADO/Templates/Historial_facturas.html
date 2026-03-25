@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Historial de Facturas</title>
+
+<style>
+
+body {
+    background-color: #fff;
+    color: #ff80ab;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.section {
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 2px solid #ff80ab;
+    border-radius: 15px;
+}
+
+.section h2 {
+    margin-top: 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+th, td {
+    border: 2px solid #ff80ab;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #ff80ab;
+    color: white;
+    text-transform: uppercase;
+}
+
+tr:nth-child(even) {
+    background-color: #ffe6ee;
+}
+
+tr:hover {
+    background-color: #ffb6c1;
+    color: black;
+}
+
+.botones {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.boton {
+    background-color: #ff80ab;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+.boton:hover {
+    background-color: #ffb6c1;
+    color: black;
+    transform: scale(1.05);
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>Historial de Facturas</h1>
+
+<div class="section">
+
+<h2>Facturas Registradas</h2>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Fecha</th>
+<th>Usuario</th>
+<th>Total</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for factura in facturas %}
+
+<tr>
+<td>{{ factura[0] }}</td>
+<td>{{ factura[1] }}</td>
+<td>{{ factura[2] }}</td>
+<td>$ {{ factura[3] }}</td>
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+</div>
+
+<div class="botones">
+
+<a href="/facturacion">
+<button class="boton">Nueva Factura</button>
+</a>
+
+<a href="/">
+<button class="boton">Cerrar Sesión</button>
+</a>
+
+</div>
+
+</body>
+</html>

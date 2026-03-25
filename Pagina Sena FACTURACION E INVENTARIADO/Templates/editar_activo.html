@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Activo</title>
+
+    <style>
+        body {
+            background-color: #fff;
+            font-family: 'Poppins', sans-serif;
+            color: #ff80ab;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .contenedor {
+            background-color: #ffe6ee;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            width: 350px;
+            text-align: center;
+        }
+        h2 {
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 2px solid #ff80ab;
+            border-radius: 8px;
+        }
+        button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 12px;
+            background-color: #ff80ab;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #ff4f8b;
+        }
+        .volver {
+            display: inline-block;
+            margin-top: 15px;
+            text-decoration: none;
+            color: #ff80ab;
+        }
+    </style>
+</head>
+<body>
+
+<div class="contenedor">
+
+<h2>Editar Activo</h2>
+
+<form action="/actualizar_activo" method="POST">
+
+    <input type="hidden" name="id" value="{{ activo[0] }}">
+
+    <input type="text" name="nombre" value="{{ activo[1] }}" required>
+    <input type="text" name="cantidad" value="{{ activo[2] }}" required>
+    <input type="text" name="ubicacion" value="{{ activo[3] }}" required>
+    <input type="text" name="fecha" value="{{ activo[4] }}">
+    <input type="text" name="notas" value="{{ activo[5] }}">
+
+    <button type="submit">Actualizar</button>
+
+</form>
+
+<a href="/Activos_corrientes" class="volver">← Volver</a>
+
+</div>
+
+</body>
+</html>

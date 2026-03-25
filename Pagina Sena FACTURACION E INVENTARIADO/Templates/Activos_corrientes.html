@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Activos Fijos - Terrenos</title>
+    <title>Activos Corrientes - Inventario</title>
     <style>
         body {
             background-color: #fff;
@@ -93,7 +93,29 @@
             border-color: #ffb6c1;
         }
 
-        /* Adaptable a pantallas pequeñas */
+        .acciones {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-editar {
+    text-decoration: none;
+    font-size: 20px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background-color: #ff80ab;
+    color: white;
+}
+
+.btn-eliminar {
+    text-decoration: none;
+    font-size: 20px;
+    padding: 5px 10px;
+    border-radius: 8px;
+    background-color: #ff4d4d;
+    color: white;
+}
         @media (max-width: 768px) {
             table {
                 font-size: 14px;
@@ -107,45 +129,57 @@
 </head>
 <body>
 
-    <h1>Terrenos</h1>
+    <h1>Activos Corrientes</h1>
 
     <table>
         <thead>
             <tr>
                 <th>ID</th>
                 <th>Nombre</th>
-                <th>Características</th>
+                <th>Cantidad</th>
                 <th>Ubicación</th>
+                <th>Fecha de Caducidad</th>
                 <th>Notas Adicionales</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
-            <!-- Ejemplo de datos -->
-            <tr>
-                <td>001</td>
-                <td>Terreno Principal</td>
-                <td>500 m², pavimentado</td>
-                <td>Calle Dulce #123, Zona Centro</td>
-                <td>Espacio destinado a futuras ampliaciones</td>
-            </tr>
-            <tr>
-                <td>002</td>
-                <td>Terreno Secundario</td>
-                <td>300 m², sin pavimentar</td>
-                <td>Avenida Repostera #45</td>
-                <td>Usado para almacenamiento temporal</td>
-            </tr>
-        </tbody>
+    {% for activo in activos %}
+    <tr>
+        <td>{{ activo[0] }}</td>
+        <td>{{ activo[1] }}</td>
+        <td>{{ activo[2] }}</td>
+        <td>{{ activo[3] }}</td>
+        <td>{{ activo[4] }}</td>
+        <td>{{ activo[5] }}</td>
+        <td class="acciones">
+            <a href="/editar_activo/{{ activo[0] }}" class="btn-editar">✏️</a>
+
+            <a href="/eliminar_activo/{{ activo[0] }}" 
+               class="btn-eliminar"
+               onclick="return confirmarEliminacion()">
+               🗑️
+            </a>
+        </td>
+    </tr>
+    {% endfor %}
+</tbody>
     </table>
 
     <div class="botones">
-        <button class="boton" onclick="alert('Agregar nuevo terreno')">Agregar Terreno</button>
-        <button class="boton" onclick="alert('Borrar terreno seleccionado')">Borrar Terreno</button>
-        <button class="boton" onclick="alert('Modificar información del terreno')">Modificar Terreno</button>
-        <button class="boton" onclick="alert('Buscar terreno')">Buscar Terreno</button>
+        <button class="boton" onclick="window.location.href='/agregar_activo'">
+            Agregar Activo
+        </button>
     </div>
 
-    <a href="inventarios.html" class="volver">← Volver al Inventario</a>
+    <a href="/Inventarios" class="volver">← Volver al Inventario</a>
 
 </body>
+
+<script>
+function confirmarEliminacion() {
+    return confirm("¿Eliminar este activo?");
+}
+</script>
+
 </html>

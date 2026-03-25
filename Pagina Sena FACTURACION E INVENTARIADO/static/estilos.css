@@ -1,0 +1,45 @@
+*/*PAGINA PRINCIPAL*/
+
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body.home-body{
+    background-image: url('/static/img/fondo.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+}
+
+h1 {
+    font-size: 4rem;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.boton{
+    padding: 15px 40px;
+    font-size: 1.2rem;
+    background-color: #ff69b4; 
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: white;
+}
+
+.boton:hover {
+    background-color: #ff1493; 
+    transform: scale(1.05);
+}
+

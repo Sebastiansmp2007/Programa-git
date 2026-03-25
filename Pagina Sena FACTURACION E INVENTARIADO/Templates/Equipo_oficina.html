@@ -107,48 +107,61 @@
 </head>
 <body>
 
-    <h1>Equipo de Oficina</h1>
+<h1>Equipo de Oficina</h1>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre</th>
-                <th>Cantidad</th>
-                <th>Ubicación</th>
-                <th>Características</th>
-                <th>Notas Adicionales</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- Ejemplo de datos -->
-            <tr>
-                <td>001</td>
-                <td>Computadora de Escritorio</td>
-                <td>5</td>
-                <td>Oficina Principal</td>
-                <td>Intel i5, 16GB RAM, SSD 512GB</td>
-                <td>Actualizar antivirus cada mes</td>
-            </tr>
-            <tr>
-                <td>002</td>
-                <td>Impresora Multifuncional</td>
-                <td>2</td>
-                <td>Área Administrativa</td>
-                <td>Impresión láser, red Wi-Fi</td>
-                <td>Revisar tóner y mantenimiento trimestral</td>
-            </tr>
-        </tbody>
-    </table>
+<table border="1">
 
-    <div class="botones">
-        <button class="boton" onclick="alert('Agregar nuevo equipo de oficina')">Agregar Equipo</button>
-        <button class="boton" onclick="alert('Borrar equipo seleccionado')">Borrar Equipo</button>
-        <button class="boton" onclick="alert('Modificar información del equipo')">Modificar Equipo</button>
-        <button class="boton" onclick="alert('Buscar equipo de oficina')">Buscar Equipo</button>
-    </div>
+<thead>
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Cantidad</th>
+<th>Ubicación</th>
+<th>caracteristicas</th>
+<th>Notas</th>
+<th>Acciones</th>
+</tr>
+</thead>
 
-    <a href="inventarios.html" class="volver">← Volver al Inventario</a>
+<tbody>
+
+{% for equipo in equipos %}
+
+<tr>
+
+<td>{{ equipo[0] }}</td>
+<td>{{ equipo[1] }}</td>
+<td>{{ equipo[2] }}</td>
+<td>{{ equipo[3] }}</td>
+<td>{{ equipo[4] }}</td>
+<td>{{ equipo[5] }}</td>
+
+<td>
+
+<a href="/editar_equipo/{{ equipo[0] }}">✏️</a>
+
+<a href="/eliminar_equipo/{{ equipo[0] }}"
+onclick="return confirm('Eliminar equipo?')">🗑️</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<br>
+
+<button class="boton" onclick="window.location.href='/agregar_equipo'">
+Agregar equipo
+</button>
+
+<br><br>
+
+<a class="volver" href="/Inventarios">Volver</a>
 
 </body>
 </html>

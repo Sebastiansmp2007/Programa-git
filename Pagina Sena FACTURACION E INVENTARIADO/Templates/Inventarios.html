@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Inventarios</title>
+
+<style>
+
+body.inventarios-body {
+    background-color: #fff;
+    color: #ff80ab;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+    margin-bottom: 35px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+.boton {
+
+    background-color: #ff80ab;
+    color: white;
+
+    padding: 14px 25px;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    border-radius: 10px;
+
+    text-decoration: none;
+
+    text-align: center;
+
+    width: 260px;
+
+    transition: all 0.3s ease;
+}
+
+
+.dropdown {
+    width: 260px;
+    margin: 0 auto;
+}
+
+.dropdown-content {
+
+    display: none;
+
+    flex-direction: column;
+
+    width: 100%;
+
+    background-color: #fff;
+
+    border: 2px solid #ff80ab;
+
+    border-radius: 10px;
+
+    margin-top: 5px;
+
+    overflow: hidden;
+}
+
+.sub-boton {
+
+    padding: 12px;
+
+    text-decoration: none;
+
+    color: #ff80ab;
+
+    font-weight: bold;
+
+    text-align: center;
+
+    transition: 0.3s;
+}
+
+.sub-boton:hover {
+
+    background-color: #ffb6c1;
+
+    color: black;
+}
+
+.dropdown:hover .dropdown-content {
+
+    display: flex;
+}
+
+.volver {
+
+    margin-top: 25px;
+
+    font-size: 15px;
+
+    text-decoration: none;
+
+    color: #ff80ab;
+
+    border-bottom: 2px solid #ff80ab;
+}
+
+.volver:hover {
+
+    color: #ffb6c1;
+
+    border-color: #ffb6c1;
+}
+
+</style>
+
+</head>
+
+<body class="inventarios-body">
+
+<h1>Inventarios</h1>
+
+<div class="menu">
+
+<a href="/Productos_disponibles" class="boton">
+Productos disponibles
+</a>
+
+<a href="/Activos_corrientes" class="boton">
+Activos corrientes
+</a>
+
+<div class="dropdown">
+
+<div class="boton">
+Activos fijos
+</div>
+
+<div class="dropdown-content">
+
+<a href="/Terrenos" class="sub-boton">
+Terrenos
+</a>
+
+<a href="/Maquinaria" class="sub-boton">
+Maquinaria
+</a>
+
+<a href="/Equipo_oficina" class="sub-boton">
+Equipos de oficina
+</a>
+
+<a href="/Utensilios" class="sub-boton">
+Utensilios
+</a>
+
+</div>
+
+</div>
+
+<a href="/funciones" class="boton">
+Volver al menú
+</a>
+
+</div>
+
+</body>
+</html>

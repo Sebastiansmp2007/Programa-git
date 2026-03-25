@@ -4,10 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Postres Dulce Sabor</title>
-    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='estilos.css') }}">
 </head>
+
 <body class="home-body">
-    <h1>Postres Dulce Sabor</h1>
-    <a href="login.html" class="btn-entrar">Entrar</a>
-<body class="home-body">
+<h1>Postres dulce sabor</h1>
+
+<div class="boton">
+<a href="/login" class="boton">Entrar</a>
+</div>
+
+</body>
+
 </html>

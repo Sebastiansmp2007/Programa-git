@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Nueva Factura</title>
+
+<style>
+body {
+    background-color: #fff;
+    color: #ff80ab;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin-bottom: 30px;
+}
+
+.section {
+    margin-bottom: 30px;
+    padding: 20px;
+    border: 2px solid #ff80ab;
+    border-radius: 15px;
+}
+
+.section h2 {
+    margin-top: 0;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 2px solid #ff80ab;
+    border-radius: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 2px solid #ff80ab;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #ff80ab;
+    color: white;
+}
+
+.botones {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.boton {
+    background-color: #ff80ab;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background-color: #ffb6c1;
+}
+
+.total {
+    text-align: right;
+    font-size: 18px;
+    margin-top: 15px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Nueva Factura</h1>
+
+<form method="POST" action="/guardar_factura" id="formFactura">
+
+<div class="section">
+
+<h2>Agregar Producto</h2>
+
+<label>Producto:</label>
+<select id="producto">
+{% for producto in productos %}
+<option value="{{producto[0]}}">{{producto[0]}}</option>
+{% endfor %}
+</select>
+
+<label>Cantidad:</label>
+<input type="number" id="cantidad">
+
+<label>Valor unitario:</label>
+<input type="number" id="valor">
+
+<button type="button" class="boton" onclick="agregarProducto()">Agregar</button>
+
+</div>
+
+<div class="section">
+
+<h2>Productos en factura</h2>
+
+<table id="tablaProductos">
+
+<thead>
+<tr>
+<th>Producto</th>
+<th>Cantidad</th>
+<th>Valor Unitario</th>
+<th>Subtotal</th>
+<th>Eliminar</th>
+</tr>
+</thead>
+
+<tbody>
+</tbody>
+
+</table>
+
+<div class="total">
+Total: $<span id="total">0</span>
+</div>
+
+</div>
+
+<div class="botones">
+
+<button type="submit" class="boton">
+Guardar Factura
+</button>
+
+<a href="/historial" class="boton">
+Ver Historial
+</a>
+
+<a href="/funciones" class="boton">
+Volver
+</a>
+
+</div>
+
+</form>
+
+<script>
+let total = 0;
+
+function agregarProducto(){
+
+    let producto = document.getElementById("producto").value;
+    let cantidad = document.getElementById("cantidad").value;
+    let valor = document.getElementById("valor").value;
+
+    if(cantidad=="" || valor==""){
+        alert("Completa los campos");
+        return;
+    }
+
+    let subtotal = cantidad * valor;
+    total += subtotal;
+
+    document.getElementById("total").innerText = total;
+
+    let tabla = document.getElementById("tablaProductos").getElementsByTagName('tbody')[0];
+
+    let fila = tabla.insertRow();
+
+    fila.insertCell(0).innerHTML = producto;
+    fila.insertCell(1).innerHTML = cantidad;
+    fila.insertCell(2).innerHTML = valor;
+    fila.insertCell(3).innerHTML = subtotal;
+
+  let botonEliminar = document.createElement("button");
+botonEliminar.innerText = "X";
+botonEliminar.className = "boton";
+botonEliminar.type = "button";
+botonEliminar.style.padding = "5px 10px";
+botonEliminar.onclick = function(){
+    total -= subtotal;
+    document.getElementById("total").innerText = total;
+    fila.remove();
+};
+    fila.insertCell(4).appendChild(botonEliminar);
+
+
+    let inputProducto = document.createElement("input");
+inputProducto.type = "hidden";
+inputProducto.name = "producto";
+inputProducto.value = producto;
+
+fila.appendChild(inputProducto);
+
+
+let inputCantidad = document.createElement("input");
+inputCantidad.type = "hidden";
+inputCantidad.name = "cantidad";
+inputCantidad.value = cantidad;
+
+fila.appendChild(inputCantidad);
+
+
+let inputValor = document.createElement("input");
+inputValor.type = "hidden";
+inputValor.name = "valor";
+inputValor.value = valor;
+
+fila.appendChild(inputValor);
+}
+</script>

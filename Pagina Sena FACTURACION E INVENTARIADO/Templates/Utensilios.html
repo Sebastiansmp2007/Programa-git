@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Productos Disponibles - Inventario</title>
+    <title>Activos Fijos - Utensilios</title>
     <style>
         body {
             background-color: #fff;
@@ -50,7 +50,6 @@
             color: #000;
         }
 
-        /* Contenedor de botones */
         .botones {
             margin-top: auto;
             margin-bottom: 40px;
@@ -93,7 +92,6 @@
             border-color: #ffb6c1;
         }
 
-        /* Hace que la tabla se vea bien en pantallas pequeñas */
         @media (max-width: 768px) {
             table {
                 font-size: 14px;
@@ -107,48 +105,61 @@
 </head>
 <body>
 
-    <h1>Productos Disponibles</h1>
+<h1>Utensilios</h1>
 
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Nombre Producto</th>
-                <th>Cantidad Actual</th>
-                <th>Costo Unidad</th>
-                <th>Ingredientes</th>
-                <th>Notas Adicionales</th>
-            </tr>
-        </thead>
-        <tbody>
-            <!-- Aquí se agregarán las filas de productos dinámicamente -->
-            <tr>
-                <td>001</td>
-                <td>Pastel de Fresa</td>
-                <td>12</td>
-                <td>$15.000</td>
-                <td>Harina, fresa, azúcar</td>
-                <td>Decorado con crema rosada</td>
-            </tr>
-            <tr>
-                <td>002</td>
-                <td>Cupcakes de Chocolate</td>
-                <td>24</td>
-                <td>$5.000</td>
-                <td>Harina, cacao, mantequilla</td>
-                <td>Con chispas de chocolate</td>
-            </tr>
-        </tbody>
-    </table>
+<table border="1">
 
-    <div class="botones">
-        <button class="boton" onclick="alert('Agregar nuevo producto')">Agregar Producto</button>
-        <button class="boton" onclick="alert('Borrar producto seleccionado')">Borrar Producto</button>
-        <button class="boton" onclick="alert('Modificar información de producto')">Modificar Producto</button>
-        <button class="boton" onclick="alert('Buscar producto')">Buscar Producto</button>
-    </div>
+<thead>
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Cantidad</th>
+<th>funcion</th>
+<th>Características</th>
+<th>Notas</th>
+<th>Acciones</th>
+</tr>
+</thead>
 
-    <a href="inventarios.html" class="volver">← Volver al Inventario</a>
+<tbody>
+
+{% for utensilio in utensilios %}
+
+<tr>
+
+<td>{{ utensilio[0] }}</td>
+<td>{{ utensilio[1] }}</td>
+<td>{{ utensilio[2] }}</td>
+<td>{{ utensilio[3] }}</td>
+<td>{{ utensilio[4] }}</td>
+<td>{{ utensilio[5] }}</td>
+
+<td>
+
+<a href="/editar_utensilio/{{ utensilio[0] }}">✏️</a>
+
+<a href="/eliminar_utensilio/{{ utensilio[0] }}"
+onclick="return confirm('Eliminar utensilio?')">🗑️</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<br>
+
+<button class="boton" onclick="window.location.href='/agregar_utensilio'">
+Agregar utensilio
+</button>
+
+<br><br>
+
+<a class="volver" href="/Inventarios">Volver</a>
 
 </body>
 </html>

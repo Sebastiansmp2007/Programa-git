@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terrenos</title>
+
+<style>
+
+body {
+    background-color: #fff;
+    color: #ff80ab;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 40px 0 20px 0;
+}
+
+table {
+    width: 90%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 2px solid #ff80ab;
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: #ff80ab;
+    color: #fff;
+}
+
+tr:nth-child(even) {
+    background-color: #ffe6ee;
+}
+
+tr:hover {
+    background-color: #ffb6c1;
+    color: #000;
+}
+
+.botones {
+    margin-top: auto;
+    margin-bottom: 40px;
+    display: flex;
+    gap: 20px;
+}
+
+.boton {
+    background-color: #ff80ab;
+    color: #fff;
+    border: none;
+    padding: 15px 25px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.boton:hover {
+    background-color: #ff4f8b;
+}
+
+.acciones {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+.btn-editar {
+    background-color: #ff80ab;
+    padding: 5px 10px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+}
+
+.btn-eliminar {
+    background-color: #ff4d4d;
+    padding: 5px 10px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Terrenos</h1>
+
+<table>
+
+<thead>
+<tr>
+<th>ID</th>
+<th>Nombre</th>
+<th>Caracteristicas</th>
+<th>Ubicación</th>
+<th>Notas</th>
+<th>Acciones</th>
+</tr>
+</thead>
+
+<tbody>
+
+{% for terreno in terrenos %}
+
+<tr>
+
+<td>{{ terreno[0] }}</td>
+<td>{{ terreno[1] }}</td>
+<td>{{ terreno[2] }}</td>
+<td>{{ terreno[3] }}</td>
+<td>{{ terreno[4] }}</td>
+
+<td class="acciones">
+
+<a href="/editar_terreno/{{ terreno[0] }}" class="btn-editar">✏️</a>
+
+<a href="/eliminar_terreno/{{ terreno[0] }}"
+class="btn-eliminar"
+onclick="return confirmarEliminacion()">🗑️</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+</table>
+
+<div class="botones">
+
+<button class="boton" onclick="window.location.href='/agregar_terreno'">
+Agregar Terreno
+</button>
+
+</div>
+
+<a class="boton" href="/Inventarios">← Volver</a>
+
+<script>
+
+function confirmarEliminacion() {
+return confirm("¿Eliminar este terreno?");
+}
+
+</script>
+
+</body>
+</html>

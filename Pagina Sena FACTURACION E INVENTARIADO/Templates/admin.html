@@ -4,7 +4,160 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Opciones de Administrador</title>
-    <link rel="stylesheet" href="estilos.css">
+    
+    <style> 
+    body.admin-body {
+    background-color: #fff;
+    color: #ff80ab;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+body.admin-body h1 {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    margin: 40px 0 20px 0;
+    text-align: center;
+}
+
+.section {
+    width: 90%;
+    max-width: 800px;
+    background-color: #fff;
+    border: 2px solid #ff80ab;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+.section h2 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #ff80ab;
+    text-transform: uppercase;
+    font-size: 20px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+input[type="text"],
+input[type="password"],
+select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 2px solid #ff80ab;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+.permisos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.permiso {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+}
+
+input[type="checkbox"] {
+    accent-color: #ff80ab;
+    width: 18px;
+    height: 18px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+}
+
+th, td {
+    border: 2px solid #ff80ab;
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background-color: #ff80ab;
+    color: #fff;
+    text-transform: uppercase;
+}
+
+tr:nth-child(even) {
+    background-color: #ffe6ee;
+}
+
+tr:hover {
+    background-color: #ffb6c1;
+    color: #000;
+}
+
+.botones {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.boton {
+    background-color: #ff80ab;
+    color: #fff;
+    border: none;
+    padding: 12px 25px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+}
+
+.boton:hover {
+    background-color: #ffb6c1;
+    color: #000;
+    transform: scale(1.05);
+}
+
+.volver {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #ff80ab;
+    text-decoration: none;
+    border-bottom: 2px solid #ff80ab;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.volver:hover {
+    color: #ffb6c1;
+    border-color: #ffb6c1;
+}
+
+@media (max-width: 768px) {
+    input, select {
+        font-size: 14px;
+    }
+    .boton {
+        font-size: 14px;
+        padding: 10px 18px;
+    }
+}
+
+    </style>
 </head>
 <body class="admin-body">
 
